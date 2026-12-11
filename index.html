@@ -1228,6 +1228,153 @@
         height: 13px;
       }
 
+      /* content plan */
+      .content-card {
+        margin-top: 12px;
+      }
+      .content-dates {
+        display: flex;
+        gap: 6px;
+        overflow-x: auto;
+        padding: 2px 1px 6px;
+        scrollbar-width: none;
+      }
+      .content-dates::-webkit-scrollbar {
+        display: none;
+      }
+      .content-date {
+        flex: 0 0 auto;
+        min-width: 48px;
+        padding: 7px 8px;
+        border: 1px solid var(--line);
+        border-radius: 9px;
+        background: rgba(11, 13, 16, 0.45);
+        color: var(--muted);
+        text-align: center;
+        transition: 0.15s;
+      }
+      .content-date b {
+        display: block;
+        font-size: 13px;
+        line-height: 1.1;
+        color: var(--text);
+      }
+      .content-date span {
+        display: block;
+        margin-top: 2px;
+        font-size: 8px;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: var(--dim);
+      }
+      .content-date:hover {
+        border-color: var(--line-strong);
+      }
+      .content-date.is-active {
+        border-color: rgba(61, 220, 151, 0.5);
+        background: rgba(61, 220, 151, 0.09);
+      }
+      .content-date.is-active b,
+      .content-date.is-active span {
+        color: var(--emerald);
+      }
+      .content-date.is-done {
+        border-color: rgba(61, 220, 151, 0.18);
+      }
+      .content-day {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 9px;
+        margin-top: 8px;
+      }
+      .content-post {
+        border: 1px solid var(--line);
+        background: rgba(11, 13, 16, 0.45);
+        border-radius: 12px;
+        padding: 11px 12px;
+        display: flex;
+        flex-direction: column;
+        gap: 7px;
+        min-width: 0;
+      }
+      .content-post.is-done {
+        opacity: 0.55;
+      }
+      .content-post-head {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+      .content-slot {
+        font-size: 8.5px;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        padding: 3px 6px;
+        border-radius: 5px;
+      }
+      .content-slot.morning {
+        color: var(--amber);
+        background: rgba(245, 181, 68, 0.1);
+      }
+      .content-slot.evening {
+        color: #b79bff;
+        background: rgba(155, 124, 255, 0.1);
+      }
+      .content-post h4 {
+        margin: 0;
+        font-size: 11.5px;
+        line-height: 1.35;
+        color: var(--text);
+      }
+      .content-text {
+        margin: 0;
+        font-size: 11.8px;
+        line-height: 1.58;
+        color: #c7d0dc;
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+      }
+      .content-foot {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        flex-wrap: wrap;
+        margin-top: auto;
+        padding-top: 3px;
+      }
+      .content-copy {
+        height: 27px;
+        padding: 0 9px;
+        font-size: 10px;
+        border-radius: 7px;
+      }
+      .content-check {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        font-size: 9.5px;
+        color: var(--dim);
+        cursor: pointer;
+        user-select: none;
+        margin-left: auto;
+      }
+      .content-check input {
+        accent-color: var(--emerald);
+        width: 13px;
+        height: 13px;
+        margin: 0;
+      }
+      .content-empty {
+        border: 1px dashed var(--line);
+        border-radius: 12px;
+        padding: 18px;
+        text-align: center;
+        color: var(--dim);
+        font-size: 11px;
+        grid-column: 1/-1;
+      }
+
       /* analytics */
       .legend {
         display: flex;
@@ -1739,6 +1886,9 @@
         }
         .streak {
           grid-column: 1/-1;
+        }
+        .content-day {
+          grid-template-columns: 1fr;
         }
       }
       @media (max-width: 640px) {
@@ -2763,6 +2913,28 @@
           </div>
         </div>
 
+        <article class="card content-card" aria-labelledby="contentTitle">
+          <div class="card-head">
+            <div class="card-title">
+              <span class="icon-chip"
+                ><svg aria-hidden="true"><use href="#i-calendar"></use></svg
+              ></span>
+              <div>
+                <h2 id="contentTitle">Контент-план до 31 декабря</h2>
+                <p>Готовые посты на каждый день, копия в один клик</p>
+              </div>
+            </div>
+            <span class="pill" id="contentProgress">0 / 42</span>
+          </div>
+          <div
+            class="content-dates"
+            id="contentDates"
+            role="tablist"
+            aria-label="Даты контент-плана"
+          ></div>
+          <div class="content-day" id="contentDay"></div>
+        </article>
+
         <footer class="page-foot">
           <span
             ><b>darday</b> — личный пульт. Без аккаунтов и облаков: данные не
@@ -3089,7 +3261,7 @@
           {
             id: "base-day-2",
             block: "day",
-            text: "Проверить статусы модерации (Product Radar, каталоги ботов) и оплаты в ЮKassa",
+            text: "Выложить утренний/дневной пост сразу на 4 площадки: Threads, Ответы Mail.ru, Яндекс.Дзен и Pinterest (1 пин)",
           },
           {
             id: "base-day-3",
@@ -3101,6 +3273,11 @@
             },
           },
           {
+            id: "base-day-4",
+            block: "day",
+            text: "Проверить оплаты и баланс в ЮKassa",
+          },
+          {
             id: "base-eve-1",
             block: "evening",
             text: "Оставить ещё 5-7 комментариев в Threads (второй заход по горячим веткам)",
@@ -3108,12 +3285,17 @@
           {
             id: "base-eve-2",
             block: "evening",
-            text: "Опубликовать 1 свой пост-прогрев в Threads (ветка 1/2 с вопросом + ветка 2/2 с карточками)",
+            text: "Выложить ночной пост сразу на 4 площадки: Threads (ветка 1/2 + 2/2), Ответы Mail.ru, Яндекс.Дзен и Pinterest (1 пин)",
           },
           {
             id: "base-eve-3",
             block: "evening",
-            text: "Проверить кабинет лид-агентства и ответить запросам в чатах со ссылкой на @decade27_ru_bot",
+            text: "Проверить кабинет лид-агентства и ответить запросам в Telegram-чатах со ссылкой на @decade27_ru_bot",
+          },
+          {
+            id: "base-eve-4",
+            block: "evening",
+            text: "Добавить полученные за день оплаты в счётчик пульта",
           },
         ];
 
@@ -3138,19 +3320,295 @@
           },
         };
 
+        const CONTENT_PLAN = [
+          {
+            date: "2026-12-11",
+            day: "11",
+            weekday: "пт",
+            morning: {
+              title: "Декабрь уже на максимальной скорости",
+              text: "Декабрь только начался, а ощущение, что он уже идёт на максимальной скорости. У вас тоже список подарков длиннее, чем список свободных вечеров? Расскажите, что уже купили, а что до сих пор висит в голове.",
+            },
+            evening: {
+              title: "Подарки до 1000 рублей",
+              text: "Собрал идеи подарков до 1000 рублей, которые не выглядят как «на отвали». Свечи, красивые кружки, тёплые носки с характером, маленькие наборы для дома. Всё это можно упаковать в один вечер и не потратить всю зарплату. Больше идей и карточка итогов года уже ждут по ссылке в шапке профиля.",
+            },
+          },
+          {
+            date: "2026-12-12",
+            day: "12",
+            weekday: "сб",
+            morning: {
+              title: "Подарок маме, у которой всё есть",
+              text: "Самый сложный вопрос декабря обычно не «что подарить», а «что подарить маме, у которой всё есть». У вас есть универсальный вариант, который реально заходит?",
+            },
+            evening: {
+              title: "Подарки родителям через впечатления",
+              text: "Когда не знаешь, что подарить родителям, уходи в впечатления. Билеты на концерт, сертификат на фотосессию, совместный ужин или поездка на выходные. Подарок не обязан быть вещью. Если нужен список идей по бюджету, он уже собран, ссылка в шапке профиля.",
+            },
+          },
+          {
+            date: "2026-12-13",
+            day: "13",
+            weekday: "вс",
+            morning: {
+              title: "Что дарить друзьям",
+              text: "Друзьям обычно сложнее всего выбрать подарок, потому что хочется не формальности, а попадания. Что вы дарите друзьям в этом году?",
+            },
+            evening: {
+              title: "Подарки друзьям до 1500 рублей",
+              text: "Подарки друзьям до 1500 рублей, которые не стыдно вручить. Настолка на вечер, хороший чай, смешная книга, набор для готовки или маленький гаджет. Главное, чтобы было про человека, а не просто красиво. Идеи по бюджету и новогодняя карточка итогов уже готовы, ссылка в профиле.",
+            },
+          },
+          {
+            date: "2026-12-14",
+            day: "14",
+            weekday: "пн",
+            morning: {
+              title: "Тайный Санта на работе",
+              text: "Тайный Санта в офисе может быть милым, а может превратиться в квест «угадай, кому это вообще нужно». Вы уже знаете, что дарить коллеге?",
+            },
+            evening: {
+              title: "Офисный подарок до 700 рублей",
+              text: "Офисный подарок до 700 рублей, который не вызовет неловкости. Красивый ежедневник, необычная ручка, набор конфет с нормальным вкусом, маленькое растение или сертификат на кофе. Без интима и без намёков. Если собираете идеи, загляните в шапку профиля.",
+            },
+          },
+          {
+            date: "2026-12-15",
+            day: "15",
+            weekday: "вт",
+            morning: {
+              title: "Что ждёт ребёнок",
+              text: "Детям мы часто покупаем то, что нравится нам, а не им. Что ваш ребёнок действительно ждёт в этом декабре?",
+            },
+            evening: {
+              title: "Подарок ребёнку без больших трат",
+              text: "Подарок ребёнку не обязан быть дорогим. Набор для опытов, большая раскраска, конструктор, настольная игра на вечер или билет на ёлку. Хорошая идея растягивает радость на несколько дней. Подборка по возрастам и бюджетам уже есть, ссылка в профиле.",
+            },
+          },
+          {
+            date: "2026-12-16",
+            day: "16",
+            weekday: "ср",
+            morning: {
+              title: "Подарок человеку, у которого всё есть",
+              text: "Есть люди, у которых «всё есть». И именно им сложнее всего выбрать подарок. Как вы решаете эту задачу?",
+            },
+            evening: {
+              title: "Расходники и эмоции",
+              text: "Тем, у кого всё есть, дарите расходники и эмоции. Хороший кофе, масло для тела, билет в театр, день без готовки или маленькое путешествие. Вещь может пылиться, а впечатление останется. Если нужен готовый список, он в шапке профиля.",
+            },
+          },
+          {
+            date: "2026-12-17",
+            day: "17",
+            weekday: "чт",
+            morning: {
+              title: "Бюджет на подарки",
+              text: "Бюджет на подарки в декабре тает быстрее, чем кажется. Вы уже посчитали, сколько готовы потратить?",
+            },
+            evening: {
+              title: "Три бюджета на подарки",
+              text: "Разложил подарки по трём бюджетам. До 1000 рублей, до 3000 и до 5000. В каждой группе есть идеи, которые выглядят дороже, чем стоят. Плюс карточка итогов года, чтобы навести порядок в голове за десять секунд. Ссылка в профиле.",
+            },
+          },
+          {
+            date: "2026-12-18",
+            day: "18",
+            weekday: "пт",
+            morning: {
+              title: "Подарки на последний момент",
+              text: "До 31 декабря осталось меньше двух недель. У вас уже есть все подарки или вы из тех, кто покупает 30 числа?",
+            },
+            evening: {
+              title: "Сначала люди, потом бюджет",
+              text: "Если подарки ещё не куплены, не паникуйте. Сначала выпишите людей, потом бюджет, потом идеи. В этом порядке голова перестаёт кипеть. Мой список идей по бюджету уже готов, ссылка в шапке профиля.",
+            },
+          },
+          {
+            date: "2026-12-19",
+            day: "19",
+            weekday: "сб",
+            morning: {
+              title: "Подарки, сделанные руками",
+              text: "Самые тёплые подарки часто не покупаются, а делаются. Что вы делали руками в этом году?",
+            },
+            evening: {
+              title: "Ручные подарки без школьной поделки",
+              text: "Подарки руками, которые не выглядят как школьная поделка. Свеча в красивой банке, набор специй, печенье в упаковке, открытка с личным текстом. Всё это занимает вечер, а помнят такое годами. Идеи и карточка итогов года ждут в профиле.",
+            },
+          },
+          {
+            date: "2026-12-20",
+            day: "20",
+            weekday: "вс",
+            morning: {
+              title: "Выходные без торгового центра",
+              text: "Выходные в декабре хочется провести не в торговом центре, а дома с чаем. У вас получается отдыхать в этом режиме?",
+            },
+            evening: {
+              title: "Итоги года в карточке",
+              text: "Итоги года можно не писать в блокноте, а собрать в красивую карточку для сторис. Десять вопросов, десять ответов, один вечер. Половина фишек открыта бесплатно, ссылка в профиле.",
+            },
+          },
+          {
+            date: "2026-12-21",
+            day: "21",
+            weekday: "пн",
+            morning: {
+              title: "Подарок партнёру",
+              text: "Партнёру сложно выбрать подарок, когда вы вместе давно и всё «уже было». Что вы дарите друг другу?",
+            },
+            evening: {
+              title: "Подарки партнёру, которые работают",
+              text: "Подарки партнёру, которые работают. Совместный мастер-класс, ужин без телефонов, поездка на выходные, большой тёплый свитер или что-то из его давнего «хочу». Главное, не угадывать, а слушать. Если нужен список, он в профиле.",
+            },
+          },
+          {
+            date: "2026-12-22",
+            day: "22",
+            weekday: "вт",
+            morning: {
+              title: "Подарок подруге",
+              text: "Подруге хочется подарить что-то не из масс-маркета, но бюджет не резиновый. Что вы выбираете?",
+            },
+            evening: {
+              title: "Идеи для подруги до 2000 рублей",
+              text: "Идеи для подруги до 2000 рублей. Красивая косметичка, набор для ванны, необычный парфюм, книга с личной подписью, сертификат на маникюр. Мелочь, но с вниманием. Подборка и карточка года уже готовы, ссылка в профиле.",
+            },
+          },
+          {
+            date: "2026-12-23",
+            day: "23",
+            weekday: "ср",
+            morning: {
+              title: "Упаковка важнее подарка",
+              text: "Упаковка иногда важнее подарка. Вы заворачиваете сами или отдаёте на кассе?",
+            },
+            evening: {
+              title: "Простая упаковка, которая выглядит дорого",
+              text: "Простая упаковка, которая выглядит дорого. Крафт, ткань, ветка, сушёный апельсин и открытка от руки. Не нужно много лент, достаточно одного акцента. Если хочется собрать всё в одном месте, идеи в шапке профиля.",
+            },
+          },
+          {
+            date: "2026-12-24",
+            day: "24",
+            weekday: "чт",
+            morning: {
+              title: "24 декабря, как у вас с настроением",
+              text: "24 декабря. У кого-то уже всё готово, а кто-то только начинает. Как у вас с новогодним настроением?",
+            },
+            evening: {
+              title: "Тихий вечер без покупок",
+              text: "Сегодня хороший день, чтобы ничего не покупать. Заварите чай, выпишите подарки, которые уже есть, и вычеркните лишнее. Карточка итогов года тоже отлично заходит в тихий вечер. Ссылка в профиле.",
+            },
+          },
+          {
+            date: "2026-12-25",
+            day: "25",
+            weekday: "пт",
+            morning: {
+              title: "Семейные традиции",
+              text: "Рождество и Новый год часто про семейные традиции. Какая традиция есть именно у вас?",
+            },
+            evening: {
+              title: "Подарки, которые собирают за столом",
+              text: "Семейные подарки не обязаны быть большими. Настольная игра на вечер, плед, набор для какао, фотоальбом с распечатанными кадрами. Вещи, которые собирают всех за одним столом. Если нужны идеи, они в профиле.",
+            },
+          },
+          {
+            date: "2026-12-26",
+            day: "26",
+            weekday: "сб",
+            morning: {
+              title: "Что точно не стоит дарить",
+              text: "После праздников многие жалеют о спонтанных покупках. Что вы точно не станете дарить?",
+            },
+            evening: {
+              title: "Подарки, которые лучше не дарить",
+              text: "Список подарков, которые лучше не дарить. Слишком личное, слишком дорогое без повода, вещи для похудения и всё, что требует от человека меняться. Лучше проще, но от души. Больше идей и итоги года в профиле.",
+            },
+          },
+          {
+            date: "2026-12-27",
+            day: "27",
+            weekday: "вс",
+            morning: {
+              title: "Самое важное в 2026",
+              text: "Год заканчивается, и в голове уже начинают всплывать итоги. Что было самым важным в вашем 2026?",
+            },
+            evening: {
+              title: "Итоги года за три вопроса",
+              text: "Собрать итоги года проще, чем кажется. Три вопроса. Что получилось, что выросло, что хочется оставить в прошлом. Дальше карточка для сторис собирается за десять секунд. Попробовать можно по ссылке в профиле.",
+            },
+          },
+          {
+            date: "2026-12-28",
+            day: "28",
+            weekday: "пн",
+            morning: {
+              title: "Цели на 2027",
+              text: "До нового года осталось несколько дней. Вы уже думаете про цели на 2027 или пока только про оливье?",
+            },
+            evening: {
+              title: "Три направления вместо двадцати целей",
+              text: "Планы на 2027 не обязаны быть списком из двадцати пунктов. Выберите три направления, которые важны, и один маленький шаг на январь. Так гораздо больше шансов, что всё сбудется. Если нужен помощник, ссылка в профиле.",
+            },
+          },
+          {
+            date: "2026-12-29",
+            day: "29",
+            weekday: "вт",
+            morning: {
+              title: "Привычка, которая помогла",
+              text: "Какая привычка больше всего помогла вам в этом году?",
+            },
+            evening: {
+              title: "Одна привычка на январь",
+              text: "Вместо «начать новую жизнь» попробуйте одну привычку на январь. Десять минут утром, один звонок, одна страница. Маленькие действия держатся лучше больших обещаний. Собрать свой план на год можно в профиле.",
+            },
+          },
+          {
+            date: "2026-12-30",
+            day: "30",
+            weekday: "ср",
+            morning: {
+              title: "Последние два дня года",
+              text: "Последние два дня года. Вы уже купили всё, что хотели, или оставили пару подарков на последний момент?",
+            },
+            evening: {
+              title: "Один хороший набор лучше пяти мелочей",
+              text: "Если остались подарки, берите не количество, а попадание. Один хороший набор лучше пяти случайных мелочей. И не забудьте про упаковку. Идеи по бюджету и карточка года ждут в профиле.",
+            },
+          },
+          {
+            date: "2026-12-31",
+            day: "31",
+            weekday: "чт",
+            morning: {
+              title: "Подарок, который запомнился",
+              text: "31 декабря. Какой подарок этого года запомнился вам больше всего?",
+            },
+            evening: {
+              title: "Финальный день без суеты",
+              text: "Финальный день года лучше провести без суеты. Соберите итоги, отправьте тёплые сообщения, оставьте телефон на час. А красивую карточку 2026 можно сделать за десять секунд, ссылка в профиле. С наступающим.",
+            },
+          },
+        ];
+
         const BLOCKS = [
           {
             key: "day",
             title: "После пробуждения",
-            suffix: "(первая половина моей смены)",
-            hint: "5 комментариев · модерация · ЮKassa · английский",
+            suffix: "(до прогулки в 17:00-18:00)",
+            hint: "5 комментариев · 4 площадки · английский · ЮKassa",
             icon: "sun",
           },
           {
             key: "evening",
             title: "Ночная сессия",
-            suffix: "(основная работа)",
-            hint: "Threads · пост-прогрев · ответы лидам",
+            suffix: "(с 22:00-23:00)",
+            hint: "Threads · 4 площадки · лиды · оплаты",
             icon: "moon",
           },
         ];
@@ -3173,11 +3631,20 @@
           {
             key: "comments",
             label: "Комментарии Threads",
-            sub: "Threads · цель 10",
-            target: 10,
+            sub: "Threads · цель 10-12",
+            target: 12,
             min: 10,
-            goal: "/ 10",
+            goal: "/ 10-12",
             icon: "chat",
+          },
+          {
+            key: "posts",
+            label: "Публикации на 4 площадках",
+            sub: "4 днём + 4 ночью · цель 8",
+            target: 8,
+            min: 8,
+            goal: "/ 8",
+            icon: "image",
           },
           {
             key: "replies",
@@ -3189,21 +3656,12 @@
             icon: "send",
           },
           {
-            key: "posts",
-            label: "Посты и публикации",
-            sub: "публикации · цель 1",
-            target: 1,
-            min: 1,
-            goal: "/ 1",
-            icon: "image",
-          },
-          {
             key: "payments",
-            label: "Оплаты",
-            sub: "ЮKassa · цель 1",
+            label: "Продажи / оплаты",
+            sub: "ЮKassa · цель 1+",
             target: 1,
             min: 1,
-            goal: "/ 1",
+            goal: "/ 1+",
             icon: "ruble",
           },
         ];
@@ -3309,11 +3767,12 @@
             templates[key] = TEMPLATE_META[key].text;
           });
           return {
-            v: 3,
+            v: 4,
             tasks: clone(DEFAULT_TASKS),
             daily: freshDaily(dateKey()),
             history: {},
             templates,
+            contentDone: {},
             settings: { leadCabinetUrl: "/leadgen" },
           };
         }
@@ -3403,7 +3862,37 @@
           return out;
         }
 
-        function migrateContent(next) {
+        function migrateContent(next, upgradeTasks = false) {
+          if (upgradeTasks) {
+            const hasBase = next.tasks.some((task) =>
+              String(task.id).startsWith("base-"),
+            );
+            if (hasBase) {
+              DEFAULT_TASKS.forEach((definition) => {
+                const existing = next.tasks.find(
+                  (task) => task.id === definition.id,
+                );
+                if (existing) {
+                  existing.text = definition.text;
+                  existing.block = definition.block;
+                  existing.link = definition.link
+                    ? clone(definition.link)
+                    : null;
+                } else {
+                  next.tasks.push(clone(definition));
+                }
+              });
+              const order = new Map(
+                DEFAULT_TASKS.map((task, index) => [task.id, index]),
+              );
+              next.tasks.sort(
+                (a, b) =>
+                  (order.has(a.id) ? order.get(a.id) : 999) -
+                  (order.has(b.id) ? order.get(b.id) : 999),
+              );
+            }
+          }
+
           next.tasks.forEach((task) => {
             const legacy = LEGACY_CONTENT.tasks[task.id];
             if (legacy && task.text === legacy) {
@@ -3426,6 +3915,7 @@
         function normalizeState(raw) {
           const base = defaultState();
           if (!raw || typeof raw !== "object") return base;
+          const needsUpgrade = Number(raw.v || 0) < 4;
           const tasks =
             Array.isArray(raw.tasks) && raw.tasks.length
               ? raw.tasks.map(normalizeTask).filter(Boolean)
@@ -3438,6 +3928,16 @@
                 : base.templates[key];
             templates[key] = value;
           });
+          const contentDone = {};
+          if (raw.contentDone && typeof raw.contentDone === "object") {
+            Object.keys(raw.contentDone).forEach((key) => {
+              if (
+                /^\d{4}-\d{2}-\d{2}:(morning|evening)$/.test(key) &&
+                raw.contentDone[key]
+              )
+                contentDone[key] = true;
+            });
+          }
           const settings = {
             leadCabinetUrl: normalizeCabinetUrl(
               raw.settings && typeof raw.settings.leadCabinetUrl === "string"
@@ -3445,14 +3945,18 @@
                 : "/leadgen",
             ),
           };
-          return migrateContent({
-            v: 3,
-            tasks,
-            daily: normalizeDaily(raw.daily),
-            history: normalizeHistory(raw.history),
-            templates,
-            settings,
-          });
+          return migrateContent(
+            {
+              v: 4,
+              tasks,
+              daily: normalizeDaily(raw.daily),
+              history: normalizeHistory(raw.history),
+              templates,
+              contentDone,
+              settings,
+            },
+            needsUpgrade,
+          );
         }
 
         function loadState() {
@@ -3616,6 +4120,7 @@
           renderDayhead();
           renderPlan();
           renderCounters();
+          renderContentPlan();
           renderAnalytics();
           renderFocusMeta();
           renderCabinetButton();
@@ -3734,7 +4239,11 @@
               ? value
                 ? "оплата уже есть"
                 : "добавь первую оплату"
-              : counterHint(value, counter.min, counter.target);
+              : counter.key === "posts"
+                ? value >= counter.target
+                  ? "цель закрыта"
+                  : `ещё ${counter.target - value} ${plural(counter.target - value, "публикация", "публикации", "публикаций")}`
+                : counterHint(value, counter.min, counter.target);
             const minus = isPayment
               ? `<button type="button" data-sale="-1" aria-label="Убрать последнюю оплату" ${value <= 0 ? "disabled" : ""}><svg aria-hidden="true"><use href="#i-minus"></use></svg></button>`
               : `<button type="button" data-step="-1" aria-label="Минус одно: ${counter.label}" ${value <= 0 ? "disabled" : ""}><svg aria-hidden="true"><use href="#i-minus"></use></svg></button>`;
@@ -3764,7 +4273,7 @@
           html += `<div class="counter counter-sales">
     <div class="counter-top">
       <span class="counter-ic" style="background:rgba(245,181,68,.1);color:var(--amber)" aria-hidden="true"><svg><use href="#i-ruble"></use></svg></span>
-      <span class="counter-label">Продажи<em>оплаты и суммы</em></span>
+      <span class="counter-label">Выручка<em>сумма оплат</em></span>
       <span class="sales-count">${sales.length} ${plural(sales.length, "оплата", "оплаты", "оплат")}</span>
     </div>
     <div class="sales-main">
@@ -3784,6 +4293,77 @@
             const touches = counts.comments + counts.replies + counts.posts;
             touchPill.textContent = `${touches} ${plural(touches, "касание", "касания", "касаний")}`;
           }
+        }
+
+        function defaultContentDate() {
+          const now = new Date();
+          if (
+            now.getFullYear() === 2026 &&
+            now.getMonth() === 11 &&
+            now.getDate() >= 11
+          ) {
+            return `2026-12-${pad(now.getDate())}`;
+          }
+          return CONTENT_PLAN[0].date;
+        }
+
+        let currentContentDate = defaultContentDate();
+
+        function renderContentPlan() {
+          const datesHost = $("#contentDates");
+          const dayHost = $("#contentDay");
+          const progress = $("#contentProgress");
+          if (!datesHost || !dayHost) return;
+
+          const total = CONTENT_PLAN.length * 2;
+          const done = CONTENT_PLAN.reduce((sum, item) => {
+            const morning = state.contentDone[`${item.date}:morning`] ? 1 : 0;
+            const evening = state.contentDone[`${item.date}:evening`] ? 1 : 0;
+            return sum + morning + evening;
+          }, 0);
+          if (progress) progress.textContent = `${done} / ${total}`;
+
+          datesHost.innerHTML = CONTENT_PLAN.map((item) => {
+            const active = item.date === currentContentDate;
+            const morning = state.contentDone[`${item.date}:morning`];
+            const evening = state.contentDone[`${item.date}:evening`];
+            return `<button
+              type="button"
+              class="content-date${active ? " is-active" : ""}${morning || evening ? " is-done" : ""}"
+              data-content-date="${item.date}"
+              role="tab"
+              aria-selected="${active ? "true" : "false"}"
+              aria-label="${item.day} декабря, ${item.weekday}"
+            ><b>${item.day}</b><span>${item.weekday}</span></button>`;
+          }).join("");
+
+          const item =
+            CONTENT_PLAN.find((entry) => entry.date === currentContentDate) ||
+            CONTENT_PLAN[0];
+          currentContentDate = item.date;
+
+          const postHtml = (slot, label, data) => {
+            const key = `${item.date}:${slot}`;
+            const checked = Boolean(state.contentDone[key]);
+            return `<section class="content-post${checked ? " is-done" : ""}">
+      <div class="content-post-head">
+        <span class="content-slot ${slot}">${label}</span>
+        <h4>${escapeHtml(data.title)}</h4>
+      </div>
+      <p class="content-text">${escapeHtml(data.text)}</p>
+      <div class="content-foot">
+        <button type="button" class="btn btn-ghost content-copy" data-copy-content="${key}">Скопировать текст поста</button>
+        <label class="content-check">
+          <input type="checkbox" data-content-done="${key}" ${checked ? "checked" : ""} />
+          Опубликовано
+        </label>
+      </div>
+    </section>`;
+          };
+
+          dayHost.innerHTML =
+            postHtml("morning", "Утро", item.morning) +
+            postHtml("evening", "Ночь", item.evening);
         }
 
         function renderAnalytics() {
@@ -4310,11 +4890,12 @@
 
         async function packState() {
           const core = {
-            v: 3,
+            v: 4,
             tasks: state.tasks,
             daily: state.daily,
             history: state.history,
             templates: state.templates,
+            contentDone: state.contentDone,
             settings: state.settings,
           };
           const json = JSON.stringify(core);
@@ -4704,6 +5285,33 @@
           $("#timerModes").addEventListener("click", (event) => {
             const btn = event.target.closest("button[data-min]");
             if (btn) setTimerMode(Number(btn.dataset.min));
+          });
+
+          $("#contentDates").addEventListener("click", (event) => {
+            const button = event.target.closest("[data-content-date]");
+            if (!button) return;
+            currentContentDate = button.dataset.contentDate;
+            renderContentPlan();
+          });
+
+          $("#contentDay").addEventListener("click", async (event) => {
+            const button = event.target.closest("[data-copy-content]");
+            if (!button) return;
+            const [date, slot] = button.dataset.copyContent.split(":");
+            const item = CONTENT_PLAN.find((entry) => entry.date === date);
+            if (!item || !item[slot]) return;
+            const ok = await copyText(item[slot].text);
+            toast(ok ? "Текст поста скопирован" : "Не удалось скопировать");
+          });
+
+          $("#contentDay").addEventListener("change", (event) => {
+            const checkbox = event.target.closest("[data-content-done]");
+            if (!checkbox) return;
+            const key = checkbox.dataset.contentDone;
+            if (checkbox.checked) state.contentDone[key] = true;
+            else delete state.contentDone[key];
+            persist();
+            renderContentPlan();
           });
 
           $("#tplTabs").addEventListener("click", (event) => {
