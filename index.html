@@ -2490,7 +2490,7 @@
                   ></span>
                   <div>
                     <h2 id="planTitle">План на сегодня</h2>
-                    <p>Сброс в 00:00 · история остаётся в аналитике</p>
+                    <p>Сброс в 14:00 · история остаётся в аналитике</p>
                   </div>
                 </div>
                 <div class="head-actions">
@@ -2768,7 +2768,7 @@
             ><b>darday</b> — личный пульт. Без аккаунтов и облаков: данные не
             уходят с устройства.</span
           >
-          <span>localStorage · автосброс в 00:00</span>
+          <span>localStorage · автосброс в 14:00</span>
         </footer>
       </main>
     </div>
@@ -2894,10 +2894,10 @@
               />
             </div>
             <div class="chips" id="saleChips">
-              <button type="button" data-amount="990">990 ₽</button>
-              <button type="button" data-amount="1990">1 990 ₽</button>
-              <button type="button" data-amount="4900">4 900 ₽</button>
-              <button type="button" data-amount="9900">9 900 ₽</button>
+              <button type="button" data-amount="290">290 ₽</button>
+              <button type="button" data-amount="580">580 ₽</button>
+              <button type="button" data-amount="1450">1 450 ₽</button>
+              <button type="button" data-amount="2900">2 900 ₽</button>
             </div>
           </label>
           <p class="hint">
@@ -3089,7 +3089,7 @@
           {
             id: "base-day-2",
             block: "day",
-            text: "Проверить статусы модерации (Product Radar, каталоги ботов) и заявки в ЮKassa",
+            text: "Проверить статусы модерации (Product Radar, каталоги ботов) и оплаты в ЮKassa",
           },
           {
             id: "base-day-3",
@@ -3097,23 +3097,23 @@
             text: "Сделать 1 сессию практики английского языка",
             link: {
               url: "https://speak-dubai-practice.honeyshark37.chatgpt.site/",
-              label: "Открыть практику английского",
+              label: "Открыть практику",
             },
           },
           {
             id: "base-eve-1",
             block: "evening",
-            text: "Оставить ещё 5–7 комментариев в Threads (второй заход по горячим веткам)",
+            text: "Оставить ещё 5-7 комментариев в Threads (второй заход по горячим веткам)",
           },
           {
             id: "base-eve-2",
             block: "evening",
-            text: "Опубликовать 1 свой пост-прогрев в Threads (ветка 1/2 с вопросом + ветка 2/2 с карточками итогов года)",
+            text: "Опубликовать 1 свой пост-прогрев в Threads (ветка 1/2 с вопросом + ветка 2/2 с карточками)",
           },
           {
             id: "base-eve-3",
             block: "evening",
-            text: "Открыть кабинет лид-агентства и ответить свежим запросам в Telegram-чатах со ссылкой на @decade27_ru_bot",
+            text: "Проверить кабинет лид-агентства и ответить запросам в чатах со ссылкой на @decade27_ru_bot",
           },
         ];
 
@@ -3172,11 +3172,11 @@
         const COUNTERS = [
           {
             key: "comments",
-            label: "Комментарии",
-            sub: "Threads · цель 10–12",
-            target: 12,
+            label: "Комментарии Threads",
+            sub: "Threads · цель 10",
+            target: 10,
             min: 10,
-            goal: "/ 10–12",
+            goal: "/ 10",
             icon: "chat",
           },
           {
@@ -3190,12 +3190,21 @@
           },
           {
             key: "posts",
-            label: "Посты",
-            sub: "публикации · цель 1–2",
-            target: 2,
+            label: "Посты и публикации",
+            sub: "публикации · цель 1",
+            target: 1,
             min: 1,
-            goal: "/ 1–2",
+            goal: "/ 1",
             icon: "image",
+          },
+          {
+            key: "payments",
+            label: "Оплаты",
+            sub: "ЮKassa · цель 1",
+            target: 1,
+            min: 1,
+            goal: "/ 1",
+            icon: "ruble",
           },
         ];
 
@@ -3209,8 +3218,19 @@
         function pad(n) {
           return String(n).padStart(2, "0");
         }
+        const WORKDAY_START_HOUR = 14;
+
+        function workdayDate(d = new Date()) {
+          const value = new Date(d);
+          if (value.getHours() < WORKDAY_START_HOUR) {
+            value.setDate(value.getDate() - 1);
+          }
+          return value;
+        }
+
         function dateKey(d = new Date()) {
-          return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+          const value = workdayDate(d);
+          return `${value.getFullYear()}-${pad(value.getMonth() + 1)}-${pad(value.getDate())}`;
         }
         function clampInt(v, min, max) {
           const n = Math.round(Number(v));
@@ -3406,9 +3426,10 @@
         function normalizeState(raw) {
           const base = defaultState();
           if (!raw || typeof raw !== "object") return base;
-          const tasks = Array.isArray(raw.tasks)
-            ? raw.tasks.map(normalizeTask).filter(Boolean)
-            : base.tasks;
+          const tasks =
+            Array.isArray(raw.tasks) && raw.tasks.length
+              ? raw.tasks.map(normalizeTask).filter(Boolean)
+              : base.tasks;
           const templates = {};
           Object.keys(TEMPLATE_META).forEach((key) => {
             const value =
@@ -3703,9 +3724,23 @@
           const counts = state.daily.counts;
 
           let html = COUNTERS.map((counter) => {
-            const value = counts[counter.key] || 0;
+            const isPayment = counter.key === "payments";
+            const value = isPayment
+              ? state.daily.sales.length
+              : counts[counter.key] || 0;
             const hit = value >= counter.min;
             const pct = Math.min(100, (value / counter.target) * 100);
+            const hint = isPayment
+              ? value
+                ? "оплата уже есть"
+                : "добавь первую оплату"
+              : counterHint(value, counter.min, counter.target);
+            const minus = isPayment
+              ? `<button type="button" data-sale="-1" aria-label="Убрать последнюю оплату" ${value <= 0 ? "disabled" : ""}><svg aria-hidden="true"><use href="#i-minus"></use></svg></button>`
+              : `<button type="button" data-step="-1" aria-label="Минус одно: ${counter.label}" ${value <= 0 ? "disabled" : ""}><svg aria-hidden="true"><use href="#i-minus"></use></svg></button>`;
+            const plus = isPayment
+              ? `<button type="button" data-sale="1" aria-label="Добавить оплату"><svg aria-hidden="true"><use href="#i-plus"></use></svg></button>`
+              : `<button type="button" data-step="1" aria-label="Плюс одно: ${counter.label}"><svg aria-hidden="true"><use href="#i-plus"></use></svg></button>`;
             return `<div class="counter${hit ? " is-hit" : ""}" data-counter="${counter.key}">
       <div class="counter-top">
         <span class="counter-ic" aria-hidden="true"><svg><use href="#i-${counter.icon}"></use></svg></span>
@@ -3714,10 +3749,10 @@
       <div class="counter-main"><b>${value}</b><span class="counter-goal">${counter.goal}</span></div>
       <div class="progress" aria-hidden="true"><span style="width:${pct}%"></span></div>
       <div class="counter-foot">
-        <span>${counterHint(value, counter.min, counter.target)}</span>
+        <span>${hint}</span>
         <div class="stepper">
-          <button type="button" data-step="-1" aria-label="Минус одно: ${counter.label}" ${value <= 0 ? "disabled" : ""}><svg aria-hidden="true"><use href="#i-minus"></use></svg></button>
-          <button type="button" data-step="1" aria-label="Плюс одно: ${counter.label}"><svg aria-hidden="true"><use href="#i-plus"></use></svg></button>
+          ${minus}
+          ${plus}
         </div>
       </div>
     </div>`;
@@ -3760,15 +3795,16 @@
             d.setDate(d.getDate() - i);
             const key = dateKey(d);
             const stats = dayStats(key);
-            const label = WEEK_SHORT[d.getDay()];
+            const labelDate = workdayDate(d);
+            const label = WEEK_SHORT[labelDate.getDay()];
             days.push({
               key,
               label: label.charAt(0).toUpperCase() + label.slice(1),
-              date: `${d.getDate()} ${MONTHS_SHORT[d.getMonth()]}`,
+              date: `${labelDate.getDate()} ${MONTHS_SHORT[labelDate.getMonth()]}`,
               done: stats.done,
               touches: stats.touches,
               sales: stats.salesTotal,
-              isToday: i === 0,
+              isToday: key === dateKey(),
             });
           }
 
