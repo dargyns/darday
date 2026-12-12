@@ -1728,6 +1728,22 @@
         border-color: var(--line-strong);
         background: rgba(255, 255, 255, 0.055);
       }
+      .settings-block {
+        margin: 14px 0 4px;
+        padding-top: 13px;
+        border-top: 1px solid var(--line);
+      }
+      .settings-block .field-label {
+        margin-bottom: 5px;
+      }
+      .settings-block .btn {
+        margin-top: 9px;
+        height: auto;
+        padding: 9px 12px;
+        white-space: normal;
+        text-align: left;
+        line-height: 1.35;
+      }
       .amount-wrap {
         position: relative;
       }
@@ -1892,6 +1908,16 @@
         }
       }
       @media (max-width: 640px) {
+        .counter-label {
+          font-size: 10.5px;
+        }
+        .counter-label em {
+          font-size: 9px;
+          line-height: 1.3;
+        }
+        .counter-main b {
+          font-size: 22px;
+        }
         .shell {
           padding: 20px 13px 50px;
         }
@@ -2648,6 +2674,16 @@
                   <button
                     type="button"
                     class="btn btn-ghost btn-sm"
+                    id="refreshPlanBtn"
+                    title="Обновить список задач под новый план"
+                    aria-label="Обновить список задач под новый план"
+                  >
+                    <svg aria-hidden="true"><use href="#i-reset"></use></svg
+                    ><span class="hide-sm">Новый план</span>
+                  </button>
+                  <button
+                    type="button"
+                    class="btn btn-ghost btn-sm"
                     id="addTaskBtn"
                   >
                     <svg aria-hidden="true"><use href="#i-plus"></use></svg
@@ -2783,7 +2819,7 @@
                   data-key="telegram"
                   aria-selected="false"
                 >
-                  Telegram
+                  X (Twitter)
                 </button>
                 <button
                   type="button"
@@ -3187,6 +3223,21 @@
             Полная ссылка вида https://… или путь внутри сайта Chatium, например
             /leadgen. На GitHub Pages указывай полный адрес.
           </p>
+          <div class="settings-block">
+            <span class="field-label">Ежедневный план</span>
+            <p class="hint">
+              Подставит новый список задач под Threads и X. Счётчики, оплаты и
+              история за прошлые дни не изменятся, свои задачи тоже останутся.
+            </p>
+            <button
+              type="button"
+              class="btn btn-ghost btn-sm"
+              id="refreshPlanBtn2"
+            >
+              <svg aria-hidden="true"><use href="#i-reset"></use></svg>Обновить
+              список задач под новый план
+            </button>
+          </div>
           <div class="modal-foot">
             <div class="spacer"></div>
             <button type="button" class="btn btn-ghost" data-close>
@@ -3256,15 +3307,20 @@
           {
             id: "base-day-1",
             block: "day",
-            text: "Оставить 5 живых комментариев в Threads по поиску (подарки / итоги 2026)",
+            text: "Оставить 5–7 живых комментариев в Threads по свежим веткам (фильтр: Недавние по словам подарки / тайный санта / итоги года)",
           },
           {
             id: "base-day-2",
             block: "day",
-            text: "Выложить утренний/дневной пост сразу на 4 площадки: Threads, Ответы Mail.ru, Яндекс.Дзен и Pinterest (1 пин)",
+            text: "Оставить 5 ответов в X (Twitter) по поиску «что подарить» (вкладка: Последние)",
           },
           {
             id: "base-day-3",
+            block: "day",
+            text: "Выложить утренний пост с карточками итогов 2026 сразу в Threads и X (Twitter)",
+          },
+          {
+            id: "base-day-4",
             block: "day",
             text: "Сделать 1 сессию практики английского языка",
             link: {
@@ -3273,29 +3329,29 @@
             },
           },
           {
-            id: "base-day-4",
+            id: "base-day-5",
             block: "day",
-            text: "Проверить оплаты и баланс в ЮKassa",
+            text: "Проверить баланс в ЮKassa и график визитов в Яндекс.Метрике",
           },
           {
             id: "base-eve-1",
             block: "evening",
-            text: "Оставить ещё 5-7 комментариев в Threads (второй заход по горячим веткам)",
+            text: "Оставить ещё 5–7 комментариев в Threads (второй заход по свежим постам)",
           },
           {
             id: "base-eve-2",
             block: "evening",
-            text: "Выложить ночной пост сразу на 4 площадки: Threads (ветка 1/2 + 2/2), Ответы Mail.ru, Яндекс.Дзен и Pinterest (1 пин)",
+            text: "Оставить ещё 5 ответов в X (Twitter) и ответить на все комментарии под моими постами",
           },
           {
             id: "base-eve-3",
             block: "evening",
-            text: "Проверить кабинет лид-агентства и ответить запросам в Telegram-чатах со ссылкой на @decade27_ru_bot",
+            text: "Выложить ночной пост-опрос с карточками в Threads и X (Twitter)",
           },
           {
             id: "base-eve-4",
             block: "evening",
-            text: "Добавить полученные за день оплаты в счётчик пульта",
+            text: "Зафиксировать дневные касания и оплаты в пульте",
           },
         ];
 
@@ -3307,10 +3363,10 @@
             text: "Я для этого на днях собрал в одном месте прикольную новогоднюю штуку на один вечер, которая за десять секунд раскладывает всю декабрьскую кашу в голове, подбирает подарки по бюджету и делает готовую картинку итогов года для сторис. Половина фишек вообще открыта бесплатно без регистрации, ссылку оставил в шапке профиля",
           },
           telegram: {
-            tab: "Telegram",
-            title: "Ответ в Telegram-чате",
-            desc: "Через внутреннюю ссылку на Mini App.",
-            text: "Делюсь прикольной новогодней штукой на один вечер, которая за десять секунд раскладывает всю декабрьскую кашу в голове, подбирает подарки по бюджету на ВБ и Озон и делает готовую картинку итогов года для сторис. Половина фишек вообще открыта бесплатно без регистрации, попробовать можно прямо в телеграм @decade27_ru_bot",
+            tab: "X (Twitter)",
+            title: "Ответ в X (Twitter)",
+            desc: "Короткий ответ на «что подарить», перелив в профиль.",
+            text: "Чтобы долго не листать маркетплейсы, удобно прогнать бюджет и интересы через новогодний сервис DECADE — за десять секунд подбирает нормальные идеи на ВБ и Озон и делает карточку итогов 2026. Ссылка есть у меня в профиле",
           },
           post: {
             tab: "Пост-прогрев",
@@ -3601,14 +3657,14 @@
             key: "day",
             title: "После пробуждения",
             suffix: "(до прогулки в 17:00-18:00)",
-            hint: "5 комментариев · 4 площадки · английский · ЮKassa",
+            hint: "Threads · X · пост с карточками · английский · ЮKassa",
             icon: "sun",
           },
           {
             key: "evening",
             title: "Ночная сессия",
             suffix: "(с 22:00-23:00)",
-            hint: "Threads · 4 площадки · лиды · оплаты",
+            hint: "второй заход в Threads · X · ночной опрос · фиксация",
             icon: "moon",
           },
         ];
@@ -3622,7 +3678,7 @@
           },
           templates: {
             threads: "Очень откликается. В этом году",
-            telegram: "Привет! Увидел твой запрос",
+            telegram: "Делюсь прикольной новогодней штукой",
             post: "1/ В 2026-м люди устали",
           },
         };
@@ -3631,34 +3687,34 @@
           {
             key: "comments",
             label: "Комментарии Threads",
-            sub: "Threads · цель 10-12",
+            sub: "свежие ветки · цель 12",
             target: 12,
-            min: 10,
-            goal: "/ 10-12",
+            min: 12,
+            goal: "/ 12",
             icon: "chat",
           },
           {
-            key: "posts",
-            label: "Публикации на 4 площадках",
-            sub: "4 днём + 4 ночью · цель 8",
-            target: 8,
-            min: 8,
-            goal: "/ 8",
-            icon: "image",
-          },
-          {
             key: "replies",
-            label: "Ответы лидам",
-            sub: "Telegram и чаты · цель 15",
-            target: 15,
-            min: 15,
-            goal: "/ 15",
+            label: "Ответы в X (Twitter)",
+            sub: "поиск «что подарить» · цель 10",
+            target: 10,
+            min: 10,
+            goal: "/ 10",
             icon: "send",
           },
           {
+            key: "posts",
+            label: "Посты Threads + X",
+            sub: "утренний и ночной · цель 4",
+            target: 4,
+            min: 4,
+            goal: "/ 4",
+            icon: "image",
+          },
+          {
             key: "payments",
-            label: "Продажи / оплаты",
-            sub: "ЮKassa · цель 1+",
+            label: "Продажи / оплаты ЮKassa",
+            sub: "цель 1+",
             target: 1,
             min: 1,
             goal: "/ 1+",
@@ -4235,9 +4291,16 @@
               : counts[counter.key] || 0;
             const hit = value >= counter.min;
             const pct = Math.min(100, (value / counter.target) * 100);
+            const salesTotal = state.daily.sales.reduce(
+              (sum, sale) => sum + sale.amount,
+              0,
+            );
+            const subText = isPayment
+              ? `${formatRub(salesTotal)} за день · цель 1+`
+              : counter.sub;
             const hint = isPayment
               ? value
-                ? "оплата уже есть"
+                ? "цель закрыта"
                 : "добавь первую оплату"
               : counter.key === "posts"
                 ? value >= counter.target
@@ -4253,7 +4316,7 @@
             return `<div class="counter${hit ? " is-hit" : ""}" data-counter="${counter.key}">
       <div class="counter-top">
         <span class="counter-ic" aria-hidden="true"><svg><use href="#i-${counter.icon}"></use></svg></span>
-        <span class="counter-label">${counter.label}<em>${counter.sub}</em></span>
+        <span class="counter-label">${counter.label}<em>${subText}</em></span>
       </div>
       <div class="counter-main"><b>${value}</b><span class="counter-goal">${counter.goal}</span></div>
       <div class="progress" aria-hidden="true"><span style="width:${pct}%"></span></div>
@@ -4266,25 +4329,6 @@
       </div>
     </div>`;
           }).join("");
-
-          const sales = state.daily.sales;
-          const total = sales.reduce((sum, sale) => sum + sale.amount, 0);
-          const avg = sales.length ? Math.round(total / sales.length) : 0;
-          html += `<div class="counter counter-sales">
-    <div class="counter-top">
-      <span class="counter-ic" style="background:rgba(245,181,68,.1);color:var(--amber)" aria-hidden="true"><svg><use href="#i-ruble"></use></svg></span>
-      <span class="counter-label">Выручка<em>сумма оплат</em></span>
-      <span class="sales-count">${sales.length} ${plural(sales.length, "оплата", "оплаты", "оплат")}</span>
-    </div>
-    <div class="sales-main">
-      <b>${formatRub(total)}</b>
-      <div class="stepper">
-        <button type="button" data-sale="-1" aria-label="Убрать последнюю оплату" ${sales.length ? "" : "disabled"}><svg aria-hidden="true"><use href="#i-minus"></use></svg></button>
-        <button type="button" data-sale="1" aria-label="Добавить оплату"><svg aria-hidden="true"><use href="#i-plus"></use></svg></button>
-      </div>
-    </div>
-    <p class="sales-hint">${sales.length ? `средний чек ${formatRub(avg)} · последняя ${formatRub(sales[sales.length - 1].amount)}` : "пока ни одной оплаты — всё впереди"}</p>
-  </div>`;
 
           wrap.innerHTML = html;
 
@@ -4802,6 +4846,34 @@
           });
         }
 
+        function applyNewPlan() {
+          const previousTasks = clone(state.tasks);
+          const previousDone = clone(state.daily.done);
+          const custom = state.tasks.filter((task) => !/^base-/.test(task.id));
+          const customDone = {};
+          custom.forEach((task) => {
+            if (previousDone[task.id]) customDone[task.id] = true;
+          });
+
+          state.tasks = clone(DEFAULT_TASKS).concat(custom);
+          state.daily.done = customDone;
+          persist();
+          renderAll();
+          renderTemplate();
+
+          toast(
+            "Новый план применён. Счётчики и история сохранены",
+            "Отменить",
+            () => {
+              state.tasks = previousTasks;
+              state.daily.done = previousDone;
+              persist();
+              renderAll();
+            },
+            5000,
+          );
+        }
+
         function toggleTask(id) {
           const task = state.tasks.find((item) => item.id === id);
           if (!task) return;
@@ -5138,6 +5210,14 @@
           $("#addTaskBtn").addEventListener("click", () =>
             openTaskModal(null, "day"),
           );
+
+          const refreshPlan = () => {
+            if ($("#settingsModal").classList.contains("is-open"))
+              closeModal($("#settingsModal"));
+            applyNewPlan();
+          };
+          $("#refreshPlanBtn").addEventListener("click", refreshPlan);
+          $("#refreshPlanBtn2").addEventListener("click", refreshPlan);
 
           $("#planBlocks").addEventListener("click", (event) => {
             const addBtn = event.target.closest("[data-add-block]");
